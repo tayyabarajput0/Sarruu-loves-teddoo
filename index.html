@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teddoo ♾ Saaruu | Our Little Universe</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbf7ff;color:#453653;font-family:Georgia,serif}
+header{padding:35px 18px;text-align:center;background:linear-gradient(135deg,#e8d9ff,#ffe0ee,#f5eaff)}
+header h1{font-size:32px;margin:10px 0}
+header p{font-style:italic}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#fff;position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap;border:1px solid #e5d3f2;border-radius:22px;background:#faf5ff;padding:10px 14px;color:#654778}
+main{max-width:850px;margin:auto;padding:18px}
+section{margin:22px 0;padding:20px;background:white;border:1px solid #eadcf4;border-radius:20px;box-shadow:0 5px 20px #bca2c51a}
+h2{color:#825a9c}
+.hero{text-align:center;padding:38px 20px;background:linear-gradient(140deg,#f7e7ff,#fff0f5)}
+.hero h2{font-size:27px}
+button,.upload-label{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:#9874b7;color:white;font-size:14px}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #dfcce9;border-radius:10px;background:#fff}
+textarea{min-height:75px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.memory{padding:10px;border:1px solid #ebdcef;border-radius:14px;background:#fffaff;overflow-wrap:anywhere}
+.memory img,.memory video{width:100%;border-radius:10px;max-height:230px;object-fit:cover}
+.memory audio{width:100%;margin-top:8px}
+.small{font-size:12px;color:#927e9b}
+.hidden{display:none}
+.card{min-height:105px;display:flex;align-items:center;justify-content:center;text-align:center;background:#eadbfa;color:#654478;border-radius:13px;padding:12px;cursor:pointer;font-size:17px}
+.card.open{background:#ffe1ed}
+.card.done{background:#dff3e8;cursor:default}
+footer{text-align:center;padding:25px;color:#967fa3}
+.pill{display:inline-block;background:#f4e5fb;border-radius:20px;padding:6px 12px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<div>♡ ♾️ ♡</div>
+<h1>TEDDOO ♾️ SAARUU</h1>
+<p>Our memories, our story, our little universe.</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('gallery')">Memories</button>
+<button onclick="show('voices')">Voice Corner</button>
+<button onclick="show('letters')">Letters</button>
+<button onclick="show('quiz')">Memory Quiz</button>
+<button onclick="show('puzzle')">Puzzle</button>
+</nav>
+
+<main>
+<section id="home" class="hero">
+<span class="pill">OUR PRIVATE UNIVERSE</span>
+<h2>Every little moment matters.</h2>
+<p>Some memories are written, some are captured, and some are felt forever.</p>
+<p>♡ Our Story ♡</p>
+<div id="homeCount">Our memories are waiting to be added.</div>
+</section>
+
+<section id="gallery" class="hidden">
+<h2>♡ Our Memory Vault</h2>
+<p>Save your favourite chats, pictures and videos here.</p>
+<button onclick="show('add')">+ Add Memory</button>
+<div id="galleryList" class="grid" style="margin-top:18px"></div>
+</section>
+
+<section id="voices" class="hidden">
+<h2>♡ Voice Corner</h2>
+<p>Little recordings, familiar voices and moments worth hearing again.</p>
+<div id="voiceList" class="grid"></div>
+</section>
+
+<section id="letters" class="hidden">
+<h2>♡ Letters from the Heart</h2>
+<p>Personal words and feelings you want to keep.</p>
+<div id="letterList" class="grid"></div>
+<button onclick="show('add')">+ Add a Letter</button>
+</section>
+
+<section id="add" class="hidden">
+<h2>♡ Add a New Memory</h2>
+<label>Memory type</label>
+<select id="kind">
+<option value="photo">Picture / Chat Screenshot</option>
+<option value="voice">Voice Note</option>
+<option value="video">Video</option>
+<option value="letter">Personal Letter</option>
+<option value="other">Special Moment</option>
+</select>
+<label>Title</label>
+<input id="title" placeholder="e.g. Our first conversation">
+<label>Date</label>
+<input id="date" type="date">
+<label>Your description or message</label>
+<textarea id="note" placeholder="Write what this moment means to you..."></textarea>
+<label>Choose photo, screenshot, audio or video (if applicable)</label>
+<input id="file" type="file" accept="image/*,audio/*,video/*">
+<button onclick="saveMemory()">Save Memory ♡</button>
+<p id="saveStatus" class="small"></p>
+</section>
+
+<section id="quiz" class="hidden">
+<h2>♡ How Well Do You Remember Us?</h2>
+<p>Make your own questions about your relationship and test your memories.</p>
+<div id="questionArea">
+<p id="questionText">Your first question will appear here.</p>
+<input id="answer" placeholder="Your answer...">
+<button onclick="checkAnswer()">Check Answer</button>
+<p id="feedback"></p>
+</div>
+<hr style="border:0;border-top:1px solid #eadcf4;margin:20px 0">
+<h3>Create a memory question</h3>
+<input id="newQuestion" placeholder="Question about your memory">
+<input id="newAnswer" placeholder="Correct answer">
+<button onclick="addQuestion()">Add Question</button>
+<p class="small">Answers are checked without case sensitivity.</p>
+</section>
+
+<section id="puzzle" class="hidden">
+<h2>♡ Memory Matching Puzzle</h2>
+<p>Find the matching pairs. Each pair is a little reminder of your story.</p>
+<div id="game" class="grid"></div>
+<p id="gameStatus">Find all matching pairs!</p>
+<button onclick="startGame()">Restart Puzzle</button>
+</section>
+
+<section id="timeline">
+<h2>♡ Our Special Moments</h2>
+<p class="small">Your saved memories appear here in date order.</p>
+<div id="timelineList"></div>
+</section>
+</main>
+
+<footer>
+Made with love ♡ TEDDOO ♾️ SAARUU
+</footer>
+
+<script>
+const DB_NAME='TeddooSaaruuDB';
+let db;
+let memories=[];
+let questions=[];
+let currentQuestion=0;
+let gameCards=[];
+let selected=[];
+let matches=0;
+let lock=false;
+
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open(DB_NAME,1);
+  request.onupgradeneeded=()=>{
+   const d=request.result;
+   d.createObjectStore('memories',{keyPath:'id',autoIncrement:true});
+  };
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+ });
+}
+
+function show(id){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ if(id==='gallery'||id==='voices'||id==='letters') render();
+}
+
+async function saveMemory(){
+ const kind=document.getElementById('kind').value;
+ const title=document.getElementById('title').value.trim();
+ const date=document.getElementById('date').value;
+ const note=document.getElementById('note').value.trim();
+ const file=document.getElementById('file').files[0];
+ if(!title){alert('Please enter a title.');return}
+ if((kind==='photo'||kind==='voice'||kind==='video')&&!file){
+  alert('Please select a file for this memory.');return;
+ }
+ const item={kind,title,date,note,blob:file||null,
+  mime:file?.type||'',fileName:file?.name||''};
+ try{
+  const tx=db.transaction('memories','readwrite');
+  tx.objectStore('memories').add(item);
+  tx.oncomplete=()=>{
+   document.getElementById('saveStatus').textContent='Memory saved ♡';
+   document.getElementById('title').value='';
+   document.getElementById('date').value='';
+   document.getElementById('note').value='';
+   document.getElementById('file').value='';
+   load();
+  };
+  tx.onerror=()=>alert('Could not save this memory.');
+ }catch(e){alert('Storage error. Please try a smaller file.')}
+}
+
+function load(){
+ const tx=db.transaction('memories','readonly');
+ const req=tx.objectStore('memories').getAll();
+ req.onsuccess=()=>{
+  memories=req.result;
+  render();
+  updateHome();
+  startGame();
+ };
+}
+
+function mediaHTML(m){
+ if(!m.blob)return '';
+ const url=URL.createObjectURL(m.blob);
+ if(m.kind==='voice')return `<audio controls src="${url}"></audio>`;
+ if(m.kind==='video')return `<video controls src="${url}"></video>`;
+ if(m.kind==='photo'&&m.mime.startsWith('image/'))
+  return `<img src="${url}" alt="Memory">`;
+ return '';
+}
+
+function safe(s){
+ return String(s||'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function cardHTML(m){
+ return `<article class="memory">
+ ${mediaHTML(m)}
+ <h3>${safe(m.title)}</h3>
+ <div class="small">${safe(m.date)}</div>
+ <p>${safe(m.note)}</p>
+ <button onclick="deleteMemory(${m.id})">Delete</button>
+ </article>`;
+}
+
+function render(){
+ const all=memories.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ document.getElementById('galleryList').innerHTML=
+  all.filter(m=>m.kind==='photo'||m.kind==='video').map(cardHTML).join('')||'No pictures yet.';
+ document.getElementById('voiceList').innerHTML=
+  all.filter(m=>m.kind==='voice').map(cardHTML).join('')||'No voice notes yet.';
+ document.getElementById('letterList').innerHTML=
+  all.filter(m=>m.kind==='letter'||m.kind==='other').map(cardHTML).join('')||'No letters yet.';
+ document.getElementById('timelineList').innerHTML=
+  all.map(m=>`<article class="memory"><b>${safe(m.title)}</b>
+  <div class="small">${safe(m.date)}</div><p>${safe(m.note)}</p></article>`).join('')||'Your timeline is waiting for memories.';
+}
+
+function updateHome(){
+ document.getElementById('homeCount').textContent=
+  memories.length+' memories saved in your universe ♡';
+}
+
+function deleteMemory(id){
+ if(!confirm('Delete this memory?'))return;
+ const tx=db.transaction('memories','readwrite');
+ tx.objectStore('memories').delete(id);
+ tx.oncomplete=load;
+}
+
+function addQuestion(){
+ const q=document.getElementById('newQuestion').value.trim();
+ const a=document.getElementById('newAnswer').value.trim();
+ if(!q||!a){alert('Enter both question and answer.');return}
+ questions.push({q,a});
+ document.getElementById('newQuestion').value='';
+ document.getElementById('newAnswer').value='';
+ currentQuestion=questions.length-1;
+ showQuestion();
+}
+
+function showQuestion(){
+ const q=questions[currentQuestion];
+ document.getElementById('questionText').textContent=q?q.q:'Add your first question below.';
+ document.getElementById('answer').value='';
+ document.getElementById('feedback').textContent='';
+}
+
+function checkAnswer(){
+ const q=questions[currentQuestion];
+ if(!q){alert('Create a question first.');return}
+ const a=document.getElementById('answer').value.trim();
+ const feedback=document.getElementById('feedback');
+ if(a.toLowerCase()===q.a.toLowerCase()){
+  feedback.textContent='Correct! You remember this moment ♡';
+  currentQuestion=(currentQuestion+1)%questions.length;
+  setTimeout(showQuestion,1200);
+ }else{
+  feedback.textContent='Not quite! Try remembering again.';
+ }
+}
+
+function startGame(){
+ const labels=memories.filter(m=>m.title).slice(0,6).map(m=>m.title);
+ const chosen=labels.length>=2?labels.slice(0,Math.min(6,labels.length)):['Our Story','Forever'];
+ gameCards=[...chosen,...chosen].sort(()=>Math.random()-.5);
+ selected=[];matches=0;lock=false;
+ document.getElementById('gameStatus').textContent='Find all matching pairs!';
+ document.getElementById('game').innerHTML=gameCards.map((v,i)=>
+ `<div class="card" id="c${i}" onclick="flip(${i})">♡</div>`).join('');
+}
+
+function flip(i){
+ if(lock||selected.includes(i))return;
+ const el=document.getElementById('c'+i);
+ if(el.classList.contains('done'))return;
+ el.textContent=gameCards[i];
+ el.classList.add('open');
+ selected.push(i);
+ if(selected.length===2){
+  lock=true;
+  const [a,b]=selected;
+  if(gameCards[a]===gameCards[b]){
+   document.getElementById('c'+a).classList.add('done');
+   document.getElementById('c'+b).classList.add('done');
+   matches++;
+   selected=[];
+   lock=false;
+   if(matches===gameCards.length/2)
+    document.getElementById('gameStatus').textContent='You unlocked every pair! ♡';
+  }else{
+   setTimeout(()=>{
+    [a,b].forEach(n=>{
+     const c=document.getElementById('c'+n);
+     c.textContent='♡';c.classList.remove('open');
+    });
+    selected=[];lock=false;
+   },900);
+  }
+ }
+}
+
+openDB().then(d=>{db=d;load();show('home')})
+.catch(()=>alert('Your browser could not open local storage.'));
+showQuestion();
+</script>
+</body>
+</html>
